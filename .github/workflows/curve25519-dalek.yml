@@ -135,6 +135,14 @@ jobs:
         RUSTDOCFLAGS: '-C target_feature=+avx2'
       run: cargo test --no-default-features --features alloc,precomputed-tables,zeroize,group --target x86_64-unknown-linux-gnu
 
+  check-no-default-features:
+    name: Build with no default-features
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - uses: dtolnay/rust-toolchain@stable
+    - run: cargo check --no-default-features
+
   test-avx512-sde:
     name: Test avx512 backend under Intel SDE
     runs-on: ubuntu-latest
